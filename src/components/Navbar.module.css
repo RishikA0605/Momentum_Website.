@@ -1,0 +1,361 @@
+.navbarContainer {
+  display: flex;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  overflow: visible;
+  position: relative;
+}
+
+.logoSection {
+  background-color: #3b5bdb;
+  color: white;
+  width: 28%;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* The slanted edge on the right of the blue section */
+.logoSection::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -30px;
+  bottom: 0;
+  width: 60px;
+  background-color: #3b5bdb;
+  transform: skewX(-20deg);
+  z-index: -1;
+}
+
+.logoContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.momentumLogo {
+  max-height: 60px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.rightSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: 30px;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f7f9fa;
+  padding: 12px 40px;
+  font-size: 13px;
+  color: #495057;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.contactInfo {
+  display: flex;
+  gap: 35px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.icon {
+  color: #3b5bdb;
+  font-size: 14px;
+}
+
+.socialInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.followText {
+  font-weight: 600;
+  color: #212529;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 16px;
+}
+
+.socialIcon {
+  cursor: pointer;
+  color: #495057;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.socialIcon:hover {
+  color: #3b5bdb;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  position: relative;
+}
+
+.navLinks {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.navLink {
+  text-decoration: none;
+  color: #212529;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navLink:hover {
+  color: #3b5bdb;
+}
+
+/* Dropdown Logic */
+.dropdownContainer {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 0;
+  background-color: #ffffff;
+  min-width: 280px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 15px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  border-top: 3px solid #3b5bdb;
+}
+
+.dropdownContainer:hover .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdownItem {
+  display: block;
+  padding: 12px 25px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background-color: #f8f9fa;
+  color: #3b5bdb;
+  padding-left: 30px;
+}
+
+.actionSection {
+  display: flex;
+  align-items: center;
+}
+
+.discoverBtn {
+  background: transparent;
+  border: 1.5px solid #3b5bdb;
+  color: #212529;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.discoverBtn:hover {
+  background-color: #3b5bdb;
+  color: white;
+}
+
+/* Mobile Toggle Button */
+.mobileToggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #3b5bdb;
+  /* Use theme blue */
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1001;
+  /* Above mobile menu */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .logoSection {
+    width: 25%;
+    min-width: 200px;
+  }
+
+  .navLinks {
+    gap: 20px;
+  }
+
+  .contactInfo {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbarContainer {
+    flex-direction: row;
+    height: 80px;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 20px;
+  }
+
+  .logoSection {
+    width: auto;
+    min-width: 150px;
+    padding: 0 20px;
+    height: 100%;
+  }
+
+  .logoSection::after {
+    right: -20px;
+  }
+
+  .mobileToggle {
+    display: block;
+  }
+
+  .rightSection {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: none;
+    z-index: 1000;
+    padding-left: 0;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-top: 1px solid #eee;
+  }
+
+  .rightSection.mobileOpen {
+    display: flex;
+  }
+
+  .topBar {
+    display: none;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    padding: 25px;
+    align-items: flex-start;
+  }
+
+  .navLinks {
+    flex-direction: column;
+    width: 100%;
+    gap: 5px;
+  }
+
+  .navLink {
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 16px;
+  }
+
+  .dropdownContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .dropdownMenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    width: 100%;
+    display: none;
+    padding: 10px 0 15px 25px;
+    background-color: #fafafa;
+  }
+
+  .dropdownContainer:hover .dropdownMenu {
+    display: block;
+  }
+
+  .actionSection {
+    margin-top: 25px;
+    width: 100%;
+  }
+
+  .discoverBtn {
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    font-size: 16px;
+    background-color: #3b5bdb;
+    color: white;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoSection {
+    min-width: 120px;
+    padding: 0 15px;
+  }
+
+  .momentumLogo {
+    max-height: 40px;
+  }
+
+  .mobileToggle {
+    font-size: 24px;
+  }
+}
