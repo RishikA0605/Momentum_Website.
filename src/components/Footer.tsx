@@ -63,7 +63,7 @@ const Footer = () => {
   return (
     <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0]">
       {/* Top Info Bar Container */}
-      <div className="px-4 md:px-12 lg:px-24 relative z-20 pt-24 -translate-y-1/2">
+      <div className="px-4 md:px-12 lg:px-24 relative z-20 pt-16 md:pt-20">
         <div className="max-w-7xl mx-auto bg-[#2563eb] py-10 px-8 md:px-12 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xl">
           {/* Contacts Info */}
           <div className="flex items-start gap-4">
@@ -115,7 +115,7 @@ const Footer = () => {
       </div>
 
       {/* Main Footer Section */}
-      <div className="bg-[#f0f0f0] pb-12 px-4 md:px-12 lg:px-24 -mt-10">
+      <div className="bg-[#f0f0f0] pb-12 px-4 md:px-12 lg:px-24 pt-16">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-12">
           {/* Column 1: Logo & Info */}
           <div className="space-y-6">
@@ -239,10 +239,10 @@ const Footer = () => {
           <p className="text-sm font-medium text-white/90">
             © Momentum IT Services {new Date().getFullYear()} | All Rights Reserved
           </p>
-          <div className="flex gap-6 text-sm font-medium text-slate-500">
-            <Link href="/services" className="hover:text-blue-600 hover:underline">Digital Marketing</Link>
-            <Link href="/services" className="hover:text-blue-600 hover:underline">PC Repairs</Link>
-            <Link href="/services" className="hover:text-blue-600 hover:underline">Web Development</Link>
+          <div className="flex gap-6 text-sm font-medium text-white/90">
+            <Link href="/services" className="hover:underline">Digital Marketing</Link>
+            <Link href="/services" className="hover:underline">PC Repairs</Link>
+            <Link href="/services" className="hover:underline">Web Development</Link>
           </div>
         </div>
       </div>
