@@ -15,7 +15,7 @@ const Client = () => {
     const doubledClients = [...clients, ...clients, ...clients]; // Triple for smoother loop if items are few
 
     return (
-        <section className="py-24 bg-[#1a4cd3] relative overflow-hidden">
+        <section className="py-24 bg-white relative overflow-hidden">
             {/* Optional Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
                 <div className="absolute top-10 left-10 w-64 h-64 border border-white rounded-full blur-3xl"></div>
@@ -25,16 +25,16 @@ const Client = () => {
             <div className="container mx-auto px-4 max-w-7xl relative z-10 mb-12">
                 {/* Header */}
                 <div className="text-center flex flex-col items-center">
-                    <h2 className="text-3xl md:text-5xl font-bold text-white mb-2">Our Clients</h2>
-                    <div className="w-20 h-1 bg-white/30 rounded-full mt-4"></div>
+                    <h2 className="text-3xl md:text-5xl font-bold text-blue-600 leading-tight block mb-4">Our Clients</h2>
+                    <div className="w-20 h-1 bg-blue-600/30 rounded-full mt-4"></div>
                 </div>
             </div>
 
             {/* Marquee Container */}
             <div className="relative w-full flex items-center group">
                 {/* Gradient Masks for smooth fade edges */}
-                <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#1a4cd3] to-transparent z-20" />
-                <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#1a4cd3] to-transparent z-20" />
+                <div className="absolute left-0 top-0 w-32 h-full z-20" />
+                <div className="absolute right-0 top-0 w-32 h-full  z-20" />
 
                 <div className="flex animate-marquee group-hover:pause-animation">
                     {doubledClients.map((item, index) => (
@@ -42,7 +42,7 @@ const Client = () => {
                             key={`${item.id}-${index}`}
                             className="flex-shrink-0 px-4 w-[200px] md:w-[250px]"
                         >
-                            <div className="bg-white rounded-3xl p-8 flex items-center justify-center aspect-square transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] shadow-xl group/card cursor-pointer">
+                            <div className="bg-[#f0f0f0] rounded-3xl p-8 flex items-center justify-center aspect-square transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] shadow-xl group/card cursor-pointer">
                                 <div className="relative w-full h-full transition-all duration-500 group-hover/card:scale-110 grayscale group-hover/card:grayscale-0 opacity-70 group-hover/card:opacity-100">
                                     <Image
                                         src={item.image}

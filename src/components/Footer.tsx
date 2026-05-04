@@ -61,15 +61,15 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0] mt-24">
+    <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0]">
       {/* Top Info Bar Container */}
-      <div className="px-4 md:px-12 lg:px-24 relative z-20 -translate-y-1/2">
+      <div className="px-4 md:px-12 lg:px-24 relative z-20 pt-24 -translate-y-1/2">
         <div className="max-w-7xl mx-auto bg-[#2563eb] py-10 px-8 md:px-12 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xl">
           {/* Contacts Info */}
           <div className="flex items-start gap-4">
-            <div className="bg-white/20 p-3 rounded-md">
+            <a href="tel:+919910744922" className="bg-white/20 p-3 rounded-md hover:bg-white/30 transition-colors">
               <FaPhoneAlt className="text-white text-xl" />
-            </div>
+            </a>
             <div>
               <h3 className="font-bold text-lg mb-1">Contacts Info</h3>
               <a href="tel:+919910744922" className="block text-white/90 text-sm font-medium hover:text-white transition-colors">+91 9910744922</a>
@@ -91,9 +91,14 @@ const Footer = () => {
 
           {/* Location */}
           <div className="flex items-start gap-4">
-            <div className="bg-white/20 p-3 rounded-md">
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="bg-white/20 p-3 rounded-md hover:bg-white/30 transition-colors"
+            >
               <FaMapMarkerAlt className="text-white text-xl" />
-            </div>
+            </a>
             <div>
               <h3 className="font-bold text-lg mb-1">Location</h3>
               <a
@@ -229,15 +234,15 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-[#2563eb] py-6 px-4 md:px-12 lg:px-24">
+      <div className="bg-black py-6 px-4 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm font-medium text-white/90">
             © Momentum IT Services {new Date().getFullYear()} | All Rights Reserved
           </p>
-          <div className="flex gap-6 text-sm font-medium text-white/90">
-            <Link href="/services" className="hover:underline">Digital Marketing</Link>
-            <Link href="/services" className="hover:underline">PC Repairs</Link>
-            <Link href="/services" className="hover:underline">Web Development</Link>
+          <div className="flex gap-6 text-sm font-medium text-slate-500">
+            <Link href="/services" className="hover:text-blue-600 hover:underline">Digital Marketing</Link>
+            <Link href="/services" className="hover:text-blue-600 hover:underline">PC Repairs</Link>
+            <Link href="/services" className="hover:text-blue-600 hover:underline">Web Development</Link>
           </div>
         </div>
       </div>
