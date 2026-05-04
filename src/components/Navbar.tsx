@@ -37,7 +37,7 @@ export default function Navbar() {
         <div className={styles.logoContent}>
           <div className={styles.logoIcon}>
             <Image
-              src="/Momentum-logo-cc-02.png"
+              src="/logo.png"
               alt="Momentum Logo"
               width={180}
               height={60}
@@ -58,21 +58,26 @@ export default function Navbar() {
         {/* Top bar */}
         <div className={styles.topBar}>
           <div className={styles.contactInfo}>
-            <div className={styles.contactItem}>
+            <a href="tel:+919910744922" className={styles.contactItem}>
               <FaPhoneAlt className={styles.icon} />
               <span>+91 9910744922</span>
-            </div>
-            <div className={styles.contactItem}>
+            </a>
+            <a href="mailto:info@momentumitservices.in" className={styles.contactItem}>
               <FaEnvelope className={styles.icon} />
               <span>info@momentumitservices.in</span>
-            </div>
-            <div className={styles.contactItem}>
+            </a>
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=St.+Jose+Vaddo+Mapusa+-+403507" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className={styles.contactItem}
+            >
               <FaMapMarkerAlt className={styles.icon} />
               <span>St. Jose Vaddo Mapusa - 403507</span>
-            </div>
+            </a>
           </div>
           <div className={styles.socialInfo}>
-            <span className={styles.followText}>Follow On:</span>
+
             <div className={styles.socialIcons}>
               <FaFacebookF className={styles.socialIcon} />
               <FaTwitter className={styles.socialIcon} />
@@ -116,9 +121,7 @@ export default function Navbar() {
 
             <Link href="/contact" className={styles.navLink}>Contact Us</Link>
           </nav>
-          <div className={styles.actionSection}>
-            <button className={styles.discoverBtn}>Discover More +</button>
-          </div>
+
         </div>
       </div>
     </div>

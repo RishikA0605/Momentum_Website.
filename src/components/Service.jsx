@@ -64,7 +64,7 @@ export default function Service() {
     const doubledServices = [...servicesData, ...servicesData, ...servicesData];
 
     return (
-        <section id="services" className="py-24 bg-[#d6e2f3] relative font-sans overflow-hidden">
+        <section id="services" className="py-10 bg-[#f0f0f0] relative font-sans overflow-hidden">
             {/* Background decoration */}
             <div className="absolute bottom-0 right-0 w-full h-full opacity-10 pointer-events-none"
                 style={{
@@ -94,31 +94,23 @@ export default function Service() {
                                 key={index}
                                 className="flex-shrink-0 px-4 w-[300px] md:w-[350px] lg:w-[400px]"
                             >
-                                <div className="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] p-8 pt-16 relative flex flex-col items-center text-center h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)] border border-blue-50/50 group/card">
+                                <Link
+                                    href={service.path}
+                                    className="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.06)] p-8 pt-16 relative flex flex-col items-center text-center h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)] border border-blue-50/50 group/card block cursor-pointer no-underline"
+                                >
                                     {/* Overlapping Icon Badge */}
                                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-xl border-4 border-white rotate-3 group-hover/card:rotate-0 transition-transform duration-500">
                                         <service.icon className="w-8 h-8 text-white" />
                                     </div>
 
                                     {/* Content */}
-                                    <h3 className="text-2xl font-bold text-[#1a233a] mb-5 hover:text-blue-600 transition-colors">
-                                        <Link href={service.path}>
-                                            {service.title}
-                                        </Link>
+                                    <h3 className="text-2xl font-bold text-[#1a233a] mb-5 group-hover/card:text-blue-600 transition-colors">
+                                        {service.title}
                                     </h3>
                                     <p className="text-gray-500 text-sm leading-relaxed mb-6">
                                         {service.description}
                                     </p>
-
-                                    <div className="mt-auto">
-                                        <Link
-                                            href={service.path}
-                                            className="inline-flex items-center text-blue-600 font-bold text-sm hover:gap-2 transition-all duration-300"
-                                        >
-                                            LEARN MORE <ChevronRight size={16} className="ml-1" />
-                                        </Link>
-                                    </div>
-                                </div>
+                                </Link>
                             </div>
                         ))}
                     </div>

@@ -22,7 +22,7 @@ const Solution = () => {
     const doubledSolutions = [...solutions, ...solutions];
 
     return (
-        <section className="py-28 bg-[#f8fafc] overflow-hidden relative">
+        <section className="py-10 bg-[#f8fafc] overflow-hidden relative">
             {/* Background elements for premium feel */}
             <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-50 rounded-full blur-[120px] opacity-60 -z-10" />
             <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-indigo-50 rounded-full blur-[100px] opacity-50 -z-10" />
@@ -30,9 +30,9 @@ const Solution = () => {
             <div className="container mx-auto px-4 max-w-7xl relative z-10 mb-16">
                 {/* Header */}
                 <div className="text-center flex flex-col items-center">
-                    <span className="text-3xl md:text-5xl text-blue-600  mb-8">Our Solutions</span>
+                    <span className="text-3xl md:text-5xl font-bold text-blue-600 leading-tight block mb-4">Our Solutions</span>
 
-                    <p className="text-gray-500 max-w-4xl leading-relaxed text-lg font-medium">
+                    <p className="text-gray-600 tracking-wider text-sm md:text-base max-w-2xl mx-auto">
                         By being partners with IT World Leaders we help our customer access the latest technologies. Momentum IT Services adds value to these publishers by providing implementation Services & Solutions. World class solution providers, partner with world class products. Momentum IT Services has forged alliance with IT world leaders.
                     </p>
                 </div>
@@ -50,14 +50,7 @@ const Solution = () => {
                             key={`${item.id}-${index}`}
                             className="flex-shrink-0 px-4 w-[280px] md:w-[320px] lg:w-[calc(100vw/4)] xl:w-[calc(1280px/4)]"
                         >
-                            <div className="relative group/card flex flex-col items-center mb-16 mt-8">
-                                {/* Top Tab */}
-                                <div className="bg-white border border-gray-100 rounded-t-2xl px-6 py-3 shadow-sm z-10 w-4/5 text-center translate-y-[1px] transition-all duration-300 group-hover/card:bg-blue-600 group-hover/card:border-blue-600">
-                                    <h3 className="text-sm font-bold text-slate-800 transition-colors duration-300 group-hover/card:text-white truncate">
-                                        {item.title}
-                                    </h3>
-                                </div>
-
+                            <div className="relative group/card flex flex-col items-center mb-6 mt-2">
                                 {/* Main Card */}
                                 <div className="bg-white rounded-3xl shadow-[0_4px_30px_rgba(0,0,0,0.03)] border border-gray-100 w-full h-72 flex flex-col items-center justify-center relative z-0 group-hover/card:shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] group-hover/card:border-blue-200 transition-all duration-500">
                                     <div className="relative w-32 h-32 transition-all duration-700 ease-in-out group-hover/card:rotate-[360deg] group-hover/card:scale-110">
@@ -69,11 +62,6 @@ const Solution = () => {
                                             sizes="150px"
                                         />
                                     </div>
-                                </div>
-
-                                {/* Bottom Circle */}
-                                <div className="absolute -bottom-8 w-16 h-16 bg-white border-2 border-blue-50 rounded-full flex items-center justify-center shadow-lg z-10 transition-all duration-300 group-hover/card:bg-blue-600 group-hover/card:scale-110 group-hover/card:text-white text-blue-600 font-black text-lg">
-                                    {String(item.id).padStart(2, '0')}
                                 </div>
                             </div>
                         </div>

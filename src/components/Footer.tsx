@@ -61,7 +61,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full text-white font-sans bg-[#0b0e1a] mt-24">
+    <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0] mt-24">
       {/* Top Info Bar Container */}
       <div className="px-4 md:px-12 lg:px-24 relative z-20 -translate-y-1/2">
         <div className="max-w-7xl mx-auto bg-[#2563eb] py-10 px-8 md:px-12 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xl">
@@ -72,8 +72,8 @@ const Footer = () => {
             </div>
             <div>
               <h3 className="font-bold text-lg mb-1">Contacts Info</h3>
-              <p className="text-white/90 text-sm font-medium">+91 9910744922</p>
-              <p className="text-white/90 text-sm font-medium">info@momentumitservices.in</p>
+              <a href="tel:+919910744922" className="block text-white/90 text-sm font-medium hover:text-white transition-colors">+91 9910744922</a>
+              <a href="mailto:info@momentumitservices.in" className="block text-white/90 text-sm font-medium hover:text-white transition-colors">info@momentumitservices.in</a>
             </div>
           </div>
 
@@ -96,22 +96,27 @@ const Footer = () => {
             </div>
             <div>
               <h3 className="font-bold text-lg mb-1">Location</h3>
-              <p className="text-white/90 text-sm font-medium leading-tight">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/90 text-sm font-medium leading-tight block hover:text-white transition-colors"
+              >
                 F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
-              </p>
+              </a>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Footer Section */}
-      <div className="bg-[#0b0e1a] pb-12 px-4 md:px-12 lg:px-24 -mt-10">
+      <div className="bg-[#f0f0f0] pb-12 px-4 md:px-12 lg:px-24 -mt-10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-12">
           {/* Column 1: Logo & Info */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
               <Image
-                src="/Momentum-logo-cc-02.png"
+                src="/logo.png"
                 alt="Momentum IT Logo"
                 width={180}
                 height={60}
@@ -119,7 +124,7 @@ const Footer = () => {
                 sizes="(max-width: 768px) 180px, 180px"
               />
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-slate-600 text-sm leading-relaxed">
               We deliver a wide range of IT services, all of them designed with our customers' needs in mind to provide the right technical and business assistance.
             </p>
             <div className="space-y-3">
@@ -143,13 +148,13 @@ const Footer = () => {
               )}
             </div>
             <div className="flex gap-4">
-              <a href="#" className="bg-[#1e2330] p-3 rounded-md hover:bg-blue-600 transition-colors">
+              <a href="#" className="bg-white p-3 rounded-md shadow-sm text-slate-600 hover:bg-blue-600 hover:text-white transition-all">
                 <FaTwitter />
               </a>
-              <a href="#" className="bg-[#1e2330] p-3 rounded-md hover:bg-blue-600 transition-colors">
+              <a href="#" className="bg-white p-3 rounded-md shadow-sm text-slate-600 hover:bg-blue-600 hover:text-white transition-all">
                 <FaFacebookF />
               </a>
-              <a href="#" className="bg-[#1e2330] p-3 rounded-md hover:bg-blue-600 transition-colors">
+              <a href="#" className="bg-white p-3 rounded-md shadow-sm text-slate-600 hover:bg-blue-600 hover:text-white transition-all">
                 <FaLinkedinIn />
               </a>
             </div>
@@ -164,7 +169,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
-                  <Link href={service.href} className="text-gray-400 hover:text-blue-500 transition-colors text-sm">
+                  <Link href={service.href} className="text-slate-600 hover:text-blue-600 transition-colors text-sm font-medium">
                     {service.name}
                   </Link>
                 </li>
@@ -181,7 +186,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <Link href={link.href} className="text-gray-400 hover:text-blue-500 transition-colors text-sm">
+                  <Link href={link.href} className="text-slate-600 hover:text-blue-600 transition-colors text-sm font-medium">
                     {link.name}
                   </Link>
                 </li>
@@ -212,7 +217,7 @@ const Footer = () => {
                       <FaCalendarAlt />
                       {blog.date}
                     </div>
-                    <Link href="#" className="text-sm font-semibold hover:text-blue-500 transition-colors line-clamp-2">
+                    <Link href="#" className="text-sm font-semibold text-slate-800 hover:text-blue-600 transition-colors line-clamp-2">
                       {blog.title}
                     </Link>
                   </div>

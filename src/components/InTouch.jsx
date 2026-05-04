@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function InTouch() {
     return (
-        <section className="relative font-sans py-20 bg-white">
+        <section className="relative font-sans py-12 bg-[#f0f0f0]">
             {/* Blue Background Top Half */}
             <div className="absolute top-0 left-0 w-full h-[55%] md:h-[450px] bg-[#224ee3] -z-10 overflow-hidden">
                 {/* Circuit board pattern (CSS based) */}

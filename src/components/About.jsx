@@ -7,28 +7,28 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-14 md:py-20 bg-white font-sans text-gray-800"
+      className="py-10 md:py-20 bg-white font-sans text-gray-800"
     >
-      <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="container mx-auto px-4 md:px-12 max-w-6xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left Column - Image */}
-          <div className="relative w-full aspect-square md:aspect-4/3 lg:aspect-square rounded-xl overflow-hidden shadow-lg">
+          <div className="relative w-full max-w-[550px] mx-auto lg:mx-0 aspect-square rounded-2xl overflow-hidden shadow-2xl border-[12px] border-gray-50">
             <Image
               src={aboutimg}
               alt="About Us"
               fill
               className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 550px"
             />
           </div>
 
           {/* Right Column - Content */}
           <div className="flex flex-col text-center lg:text-left">
-            <span className="text-blue-600 font-bold tracking-wider text-2xl md:text-3xl uppercase mb-4">
+            <span className="text-3xl md:text-5xl font-bold text-blue-600 leading-tight block mb-4">
               ABOUT US
             </span>
 
-            <p className="text-gray-500 text-sm md:text-base leading-relaxed mb-8">
+            <p className="text-gray-600 tracking-wider text-sm md:text-base max-w-2xl mx-auto">
               Momentum IT Services is a Microsoft & Google Cloud Partner with
               customer success experience & helping their client to transform
               their business. We do not only help you to grow your business but
@@ -44,7 +44,7 @@ export default function About() {
 
             <div className="flex justify-center lg:justify-start">
               <Link href="/about">
-                <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-10 rounded-full transition-all duration-300 shadow-lg hover:shadow-blue-200 transform hover:-translate-y-1">
+                <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-10 rounded-full transition-all duration-300 shadow-lg hover:shadow-blue-200 transform hover:-translate-y-1 mt-5">
                   Explore Now
                 </button>
               </Link>

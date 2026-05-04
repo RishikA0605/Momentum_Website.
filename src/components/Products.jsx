@@ -1,132 +1,91 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
 
 const products = [
-    { id: 1, title: 'Antivirus', image: '/Antivirus.jpg' },
-    { id: 2, title: 'Data Security', image: '/data.jpeg' },
-    { id: 3, title: 'Email Protection', image: '/email.png' },
-    { id: 4, title: 'License Setup', image: '/license.jpg' },
-    { id: 5, title: 'Networking', image: '/networkingresize.jpg' },
+    { id: 1, title: 'Antivirus', image: '/Antivirus.jpg', path: '/products/antiviruses' },
+    { id: 2, title: 'Data Security', image: '/data.jpeg', path: '/products/storage-solutions' },
+    { id: 3, title: 'Email Protection', image: '/email.png', path: '/products/email-services' },
+    { id: 4, title: 'License Setup', image: '/license.jpg', path: '/products/software-licenses' },
+    { id: 5, title: 'Networking', image: '/networkingresize.jpg', path: '/products/network-devices' },
 ];
 
 export default function Products() {
-    const [startIndex, setStartIndex] = useState(0);
-    const [cardsToShow, setCardsToShow] = useState(3);
-
-    useEffect(() => {
-        const handleResize = () => {
-            let newCardsToShow = 3;
-            if (window.innerWidth < 768) {
-                newCardsToShow = 1;
-            } else if (window.innerWidth < 1024) {
-                newCardsToShow = 2;
-            }
-
-            setCardsToShow(newCardsToShow);
-
-            // Adjust start index if it's now out of bounds
-            const newMaxIndex = Math.max(0, products.length - newCardsToShow);
-            setStartIndex(prev => Math.min(prev, newMaxIndex));
-        };
-
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-
-    const maxIndex = Math.max(0, products.length - cardsToShow);
-
-    const handlePrev = () => {
-        if (startIndex > 0) {
-            setStartIndex(startIndex - 1);
-        }
-    };
-
-    const handleNext = () => {
-        if (startIndex < maxIndex) {
-            setStartIndex(startIndex + 1);
-        }
-    };
+    // Triple the data for a smooth infinite scroll
+    const tripledProducts = [...products, ...products, ...products];
 
     return (
-        <section id="products" className="py-20 bg-white font-sans relative">
-            <div className="container mx-auto px-4 md:px-12 max-w-7xl">
+        <section id="products" className="py-13 bg-[#f0f0f0] relative font-sans overflow-hidden">
+            {/* Background decoration (optional, keeping consistent with Service) */}
+            <div className="absolute bottom-0 left-0 w-full h-full opacity-10 pointer-events-none"
+                style={{
+                    backgroundImage: 'radial-gradient(#4b6cb7 1px, transparent 1px)',
+                    backgroundSize: '40px 40px'
+                }}>
+            </div>
+
+            <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
                 <div className="text-center mb-16">
-                    <span className="text-blue-600 font-medium tracking-wider text-3xl mb-4 block uppercase">
+                    <span className="text-3xl md:text-5xl font-bold text-blue-600 leading-tight block mb-4">
                         Our Products
                     </span>
                 </div>
 
-                <div className="relative">
-                    {/* Left Arrow */}
-                    <button
-                        onClick={handlePrev}
-                        disabled={startIndex === 0}
-                        className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-6 z-10 p-3 rounded-full shadow-lg border transition-all ${startIndex === 0
-                            ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-50'
-                            : 'bg-white text-blue-600 border-gray-200 hover:bg-blue-50 hover:border-blue-200 cursor-pointer'
-                            }`}
-                        aria-label="Previous"
-                    >
-                        <ChevronLeft size={24} />
-                    </button>
-
-                    {/* Cards Container */}
-                    <div className="overflow-hidden mx-auto px-2 md:px-4">
-                        <div
-                            className="flex transition-transform duration-500 ease-in-out"
-                            style={{ transform: `translateX(-${startIndex * (100 / cardsToShow)}%)` }}
-                        >
-                            {products.map((product) => (
-                                <div
-                                    key={product.id}
-                                    className="flex-shrink-0 px-2 md:px-4"
-                                    style={{ width: `${100 / cardsToShow}%` }}
+                <div className="relative w-full flex items-center group">
+                    <div className="flex animate-marquee group-hover:pause-animation py-8">
+                        {tripledProducts.map((product, index) => (
+                            <div
+                                key={index}
+                                className="flex-shrink-0 px-4 w-[280px] md:w-[320px] lg:w-[350px]"
+                            >
+                                <Link
+                                    href={product.path}
+                                    className="group relative rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] bg-white h-[350px] w-full block cursor-pointer transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)]"
                                 >
-                                    <div className="group relative rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.08)] bg-white h-[400px] w-full">
-                                        <div className="relative w-full h-full">
-                                            <Image
-                                                src={product.image}
-                                                alt={product.title}
-                                                fill
-                                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                                        </div>
-
-                                        <div className="absolute inset-0 flex flex-col justify-end items-center p-6 text-white text-center pb-8">
-                                            <h3 className="text-2xl font-bold mb-0 transition-transform duration-300 group-hover:-translate-y-10 group-hover:mb-4">
-                                                {product.title}
-                                            </h3>
-
-                                            <button className="absolute bottom-8 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 bg-blue-600 hover:bg-blue-700 text-white px-8 py-2.5 rounded-full text-sm font-semibold shadow-lg">
-                                                View More
-                                            </button>
-                                        </div>
+                                    <div className="relative w-full h-full">
+                                        <Image
+                                            src={product.image}
+                                            alt={product.title}
+                                            fill
+                                            sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 350px"
+                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                                     </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
 
-                    {/* Right Arrow */}
-                    <button
-                        onClick={handleNext}
-                        disabled={startIndex === maxIndex}
-                        className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-6 z-10 p-3 rounded-full shadow-lg border transition-all ${startIndex === maxIndex
-                            ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-50'
-                            : 'bg-white text-blue-600 border-gray-200 hover:bg-blue-50 hover:border-blue-200 cursor-pointer'
-                            }`}
-                        aria-label="Next"
-                    >
-                        <ChevronRight size={24} />
-                    </button>
+                                    <div className="absolute inset-0 flex flex-col justify-end items-center p-6 text-white text-center pb-10">
+                                        <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-blue-400">
+                                            {product.title}
+                                        </h3>
+                                    </div>
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
+
+            <style jsx>{`
+                @keyframes marquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-33.33%); }
+                }
+                .animate-marquee {
+                    animation: marquee 35s linear infinite;
+                    display: flex;
+                    width: max-content;
+                }
+                .group:hover .animate-marquee {
+                    animation-play-state: paused;
+                }
+                @media (max-width: 768px) {
+                    .animate-marquee {
+                        animation-duration: 20s;
+                    }
+                }
+            `}</style>
         </section>
     );
 }
