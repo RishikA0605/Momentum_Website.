@@ -18,10 +18,10 @@ export default function InTouch() {
             </div>
 
             <div className="container mx-auto px-4 md:px-8 max-w-6xl">
-                <div className="flex flex-col lg:flex-row items-center relative">
+                <div className="flex flex-col lg:flex-row items-center justify-center relative">
 
                     {/* Left Image Section */}
-                    <div className="w-full lg:w-[50%] relative h-[400px] md:h-[500px] lg:h-[550px] shadow-lg">
+                    <div className="hidden lg:block w-full lg:w-[50%] relative h-[400px] md:h-[500px] lg:h-[550px] shadow-lg">
                         <Image
                             src="/smartphone.webp"
                             alt="Cyber Security Smartphone"
@@ -32,7 +32,7 @@ export default function InTouch() {
                     </div>
 
                     {/* Right Form Card Section */}
-                    <div className="w-full lg:w-[40%] bg-white p-5 md:p-8 shadow-[0px_10px_40px_rgba(0,0,0,0.1)] z-10 lg:-ml-12 mt-8 lg:mt-0 relative">
+                    <div className="w-full lg:w-[40%] bg-white p-5 md:p-8 shadow-[0px_20px_50px_rgba(0,0,0,0.1)] z-10 lg:-ml-12 mt-8 lg:mt-0 relative border border-gray-100 rounded-xl">
 
                         {/* Get In Touch Badge */}
                         <div className="inline-flex border border-gray-100 shadow-sm rounded-3xl px-4 py-1.5 mb-6 bg-white">

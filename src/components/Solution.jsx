@@ -30,13 +30,10 @@ const Solution = () => {
             <div className="container mx-auto px-4 max-w-7xl relative z-10 mb-16">
                 {/* Header */}
                 <div className="text-center flex flex-col items-center">
-                    <span className="text-blue-600 font-bold text-sm tracking-[0.2em] uppercase mb-4 block">Our Partners</span>
-                    <h2 className="text-3xl md:text-5xl font-black text-[#1a233a] mb-8">
-                        World-Class <span className="text-blue-600">Solutions</span>
-                    </h2>
+                    <span className="text-3xl md:text-5xl text-blue-600  mb-8">Our Solutions</span>
+
                     <p className="text-gray-500 max-w-4xl leading-relaxed text-lg font-medium">
-                        By being partners with IT World Leaders, we help our customers access the latest technologies. 
-                        Momentum IT Services adds value to these publishers by providing expert implementation and support.
+                        By being partners with IT World Leaders we help our customer access the latest technologies. Momentum IT Services adds value to these publishers by providing implementation Services & Solutions. World class solution providers, partner with world class products. Momentum IT Services has forged alliance with IT world leaders.
                     </p>
                 </div>
             </div>
@@ -49,8 +46,8 @@ const Solution = () => {
 
                 <div className="flex animate-marquee group-hover:pause-animation">
                     {doubledSolutions.map((item, index) => (
-                        <div 
-                            key={`${item.id}-${index}`} 
+                        <div
+                            key={`${item.id}-${index}`}
                             className="flex-shrink-0 px-4 w-[280px] md:w-[320px] lg:w-[calc(100vw/4)] xl:w-[calc(1280px/4)]"
                         >
                             <div className="relative group/card flex flex-col items-center mb-16 mt-8">
