@@ -60,6 +60,7 @@ const Footer = () => {
     }
   };
 
+
   return (
     <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0]">
       {/* Top Info Bar Container */}
@@ -91,10 +92,10 @@ const Footer = () => {
 
           {/* Location */}
           <div className="flex items-start gap-4">
-            <a 
-              href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-white/20 p-3 rounded-md hover:bg-white/30 transition-colors"
             >
               <FaMapMarkerAlt className="text-white text-xl" />
