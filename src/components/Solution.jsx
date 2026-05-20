@@ -33,7 +33,7 @@ const Solution = () => {
                     <span className="text-3xl md:text-5xl font-bold text-blue-600 leading-tight block mb-4">Our Solutions</span>
 
                     <p className="text-gray-600 tracking-wider text-sm md:text-base max-w-2xl mx-auto">
-                        By being partners with IT World Leaders we help our customer access the latest technologies. Momentum IT Services adds value to these publishers by providing implementation Services & Solutions. World class solution providers, partner with world class products. Momentum IT Services has forged alliance with IT world leaders.
+                        By being partners with IT World Leaders we help our customer access the latest technologies. Momentum IT Services LLP adds value to these publishers by providing implementation Services & Solutions. World class solution providers, partner with world class products. Momentum IT Services LLP has forged alliance with IT world leaders.
                     </p>
                 </div>
             </div>

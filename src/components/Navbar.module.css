@@ -88,6 +88,68 @@
   font-size: 14px;
 }
 
+/* Address Dropdown */
+.addressDropdownContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.addressDropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background-color: #ffffff;
+  min-width: 320px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 12px 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1001;
+  border-top: 3px solid #3b5bdb;
+}
+
+.addressDropdownContainer:hover .addressDropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(5px);
+}
+
+.addressDropdownItem {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px;
+  color: #495057;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f8f9fa;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.addressDropdownItem:last-child {
+  border-bottom: none;
+}
+
+.addressDropdownItem:hover {
+  background-color: #f8f9fa;
+  color: #3b5bdb;
+}
+
+.addressLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #868e96;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+
 .socialInfo {
   display: flex;
   align-items: center;

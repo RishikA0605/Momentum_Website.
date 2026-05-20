@@ -92,24 +92,35 @@ const Footer = () => {
 
           {/* Location */}
           <div className="flex items-start gap-4">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white/20 p-3 rounded-md hover:bg-white/30 transition-colors"
-            >
+            <div className="bg-white/20 p-3 rounded-md">
               <FaMapMarkerAlt className="text-white text-xl" />
-            </a>
+            </div>
             <div>
-              <h3 className="font-bold text-lg mb-1">Location</h3>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/90 text-sm font-medium leading-tight block hover:text-white transition-colors"
-              >
-                F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
-              </a>
+              <h3 className="font-bold text-lg mb-2">Locations</h3>
+              <div className="space-y-3">
+                <div>
+                  <span className="font-bold text-xs uppercase tracking-wider block text-white/70 mb-0.5">Goa Head Office</span>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/90 text-sm font-medium leading-tight block hover:text-white transition-colors"
+                  >
+                    F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
+                  </a>
+                </div>
+                <div>
+                  <span className="font-bold text-xs uppercase tracking-wider block text-white/70 mb-0.5">Delhi Branch Office</span>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=101+Pratap+Nagar,+Mayur+Vihar,+Phase+1,+Delhi+110091"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/90 text-sm font-medium leading-tight block hover:text-white transition-colors"
+                  >
+                    101 Pratap Nagar, Mayur Vihar, Phase 1, Delhi 110091
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -238,7 +249,7 @@ const Footer = () => {
       <div className="bg-black py-6 px-4 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm font-medium text-white/90">
-            © Momentum IT Services {new Date().getFullYear()} | All Rights Reserved
+            © Momentum IT Services LLP {new Date().getFullYear()} | All Rights Reserved
           </p>
           <div className="flex gap-6 text-sm font-medium text-white/90">
             <Link href="/services" className="hover:underline">Digital Marketing</Link>

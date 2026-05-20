@@ -66,15 +66,32 @@ export default function Navbar() {
               <FaEnvelope className={styles.icon} />
               <span>info@momentumitservices.in</span>
             </a>
-            <a 
-              href="https://www.google.com/maps/search/?api=1&query=St.+Jose+Vaddo+Mapusa+-+403507" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={styles.contactItem}
-            >
-              <FaMapMarkerAlt className={styles.icon} />
-              <span>St. Jose Vaddo Mapusa - 403507</span>
-            </a>
+            <div className={styles.addressDropdownContainer}>
+              <span className={styles.contactItem}>
+                <FaMapMarkerAlt className={styles.icon} />
+                <span>Our Offices</span>
+              </span>
+              <div className={styles.addressDropdownMenu}>
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles.addressDropdownItem}
+                >
+                  <span className={styles.addressLabel}>Goa Head Office</span>
+                  <span>F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507</span>
+                </a>
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=101+Pratap+Nagar,+Mayur+Vihar,+Phase+1,+Delhi+110091" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className={styles.addressDropdownItem}
+                >
+                  <span className={styles.addressLabel}>Delhi Branch Office</span>
+                  <span>101 Pratap Nagar, Mayur Vihar, Phase 1, Delhi 110091</span>
+                </a>
+              </div>
+            </div>
           </div>
           <div className={styles.socialInfo}>
 

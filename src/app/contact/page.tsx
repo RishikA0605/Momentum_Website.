@@ -19,6 +19,7 @@ export default function ContactPage() {
         message: ""
     });
     const [showSuccess, setShowSuccess] = useState(false);
+    const [activeMap, setActiveMap] = useState<"goa" | "delhi">("goa");
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -93,7 +94,7 @@ export default function ContactPage() {
             {/* Contact Cards & Map Section */}
             <section className="relative -mt-16 z-20 px-4">
                 <div className="container mx-auto max-w-7xl">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
                         {/* Phone Card */}
                         <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-50 flex items-center gap-6 group hover:-translate-y-2 transition-all duration-300">
                             <div className="bg-blue-600 p-4 rounded-xl text-white shadow-lg shadow-blue-200">
@@ -116,29 +117,76 @@ export default function ContactPage() {
                             </div>
                         </div>
 
-                        {/* Location Card */}
+                        {/* Goa Location Card */}
                         <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-50 flex items-center gap-6 group hover:-translate-y-2 transition-all duration-300">
-                            <div className="bg-blue-600 p-4 rounded-xl text-white shadow-lg shadow-blue-200">
+                            <div className="bg-blue-600 p-4 rounded-xl text-white shadow-lg shadow-blue-200 flex-shrink-0">
                                 <FaMapMarkerAlt size={24} />
                             </div>
                             <div>
-                                <h3 className="font-bold text-gray-900 text-lg">Location</h3>
-                                <p className="text-gray-500 font-medium leading-tight">99 United, America</p>
+                                <h3 className="font-bold text-gray-900 text-lg">Goa Office</h3>
+                                <p className="text-gray-500 font-medium leading-tight text-sm">F-9, 1st Floor, Philip Retreat, Cunchelim, Mapusa - 403507</p>
+                            </div>
+                        </div>
+
+                        {/* Delhi Location Card */}
+                        <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-50 flex items-center gap-6 group hover:-translate-y-2 transition-all duration-300">
+                            <div className="bg-blue-600 p-4 rounded-xl text-white shadow-lg shadow-blue-200 flex-shrink-0">
+                                <FaMapMarkerAlt size={24} />
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-gray-900 text-lg">Delhi Office</h3>
+                                <p className="text-gray-500 font-medium leading-tight text-sm">101 Pratap Nagar, Mayur Vihar, Phase 1, Delhi 110091</p>
                             </div>
                         </div>
                     </div>
 
+                    {/* Map Selection Tabs */}
+                    <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                        <button
+                            onClick={() => setActiveMap("goa")}
+                            className={`px-8 py-3.5 rounded-full font-bold text-sm tracking-wide transition-all duration-300 shadow-md ${
+                                activeMap === "goa"
+                                    ? "bg-blue-600 text-white shadow-lg shadow-blue-300 scale-105"
+                                    : "bg-white text-gray-600 hover:bg-gray-50 border border-gray-100"
+                            }`}
+                        >
+                            Goa Head Office Map
+                        </button>
+                        <button
+                            onClick={() => setActiveMap("delhi")}
+                            className={`px-8 py-3.5 rounded-full font-bold text-sm tracking-wide transition-all duration-300 shadow-md ${
+                                activeMap === "delhi"
+                                    ? "bg-blue-600 text-white shadow-lg shadow-blue-300 scale-105"
+                                    : "bg-white text-gray-600 hover:bg-gray-50 border border-gray-100"
+                            }`}
+                        >
+                            Delhi Branch Office Map
+                        </button>
+                    </div>
+
                     {/* Google Map */}
-                    <div className="w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3844.757018861162!2d73.81814731485098!3d15.597510189173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbfea9634d0b0b1%3A0x6335967008064d1f!2sMomentum%20IT%20Services!5e0!3m2!1sen!2sin!4v1714567890123!5m2!1sen!2sin"
-                            width="100%"
-                            height="100%"
-                            style={{ border: 0 }}
-                            allowFullScreen
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                        ></iframe>
+                    <div className="w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl border-8 border-white transition-all duration-500">
+                        {activeMap === "goa" ? (
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3844.757018861162!2d73.81814731485098!3d15.597510189173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbfea9634d0b0b1%3A0x6335967008064d1f!2sMomentum%20IT%20Services!5e0!3m2!1sen!2sin!4v1714567890123!5m2!1sen!2sin"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        ) : (
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.4150532289454!2d77.28601137633276!3d28.602353175681604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce4fa8e2ea557%3A0x7d028fa2d5a374b5!2s101%2C%20Pratap%20Nagar%2C%20Mayur%20Vihar%20Phase%201%2C%20Delhi%2C%20110091!5e0!3m2!1sen!2sin!4v1714567999999!5m2!1sen!2sin"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        )}
                     </div>
                 </div>
             </section>
@@ -184,26 +232,47 @@ export default function ContactPage() {
 
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500">
+                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500 flex-shrink-0">
                                         <FaMapMarkerAlt size={20} />
                                     </div>
-                                    <p className="text-gray-700 font-medium pt-1">
-                                        F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
-                                    </p>
+                                    <div>
+                                        <span className="font-bold text-xs uppercase tracking-wider text-orange-600 block mb-0.5">Goa Head Office</span>
+                                        <p className="text-gray-700 font-medium leading-relaxed">
+                                            F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
+                                        </p>
+                                    </div>
                                 </div>
 
                                 <div className="flex items-start gap-4">
-                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500">
+                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500 flex-shrink-0">
+                                        <FaMapMarkerAlt size={20} />
+                                    </div>
+                                    <div>
+                                        <span className="font-bold text-xs uppercase tracking-wider text-orange-600 block mb-0.5">Delhi Branch Office</span>
+                                        <p className="text-gray-700 font-medium leading-relaxed">
+                                            101 Pratap Nagar, Mayur Vihar, Phase 1, Delhi 110091
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-start gap-4">
+                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500 flex-shrink-0">
                                         <FaPhoneAlt size={20} />
                                     </div>
-                                    <p className="text-gray-700 font-medium pt-1">+91 9910744922</p>
+                                    <div>
+                                        <span className="font-bold text-xs uppercase tracking-wider text-orange-600 block mb-0.5">Phone Number</span>
+                                        <p className="text-gray-700 font-medium">+91 9910744922</p>
+                                    </div>
                                 </div>
 
                                 <div className="flex items-start gap-4">
-                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500">
+                                    <div className="bg-orange-100 p-3 rounded-lg text-orange-500 flex-shrink-0">
                                         <FaEnvelope size={20} />
                                     </div>
-                                    <p className="text-gray-700 font-medium pt-1">info@momentumitservices.com</p>
+                                    <div>
+                                        <span className="font-bold text-xs uppercase tracking-wider text-orange-600 block mb-0.5">Email Address</span>
+                                        <p className="text-gray-700 font-medium">info@momentumitservices.in</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

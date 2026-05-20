@@ -29,7 +29,7 @@ export default function About() {
             </span>
 
             <p className="text-gray-600 tracking-wider text-sm md:text-base max-w-2xl mx-auto">
-              Momentum IT Services is a Microsoft & Google Cloud Partner with
+              Momentum IT Services LLP is a Microsoft & Google Cloud Partner with
               customer success experience & helping their client to transform
               their business. We do not only help you to grow your business but
               also help you out completely transform your business in a new way

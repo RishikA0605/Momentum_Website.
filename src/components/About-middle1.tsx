@@ -38,7 +38,7 @@ export default function AboutMiddle1() {
                                 WHO WE ARE
                             </h2>
                             <p className="text-gray-600 leading-relaxed text-lg">
-                                Momentum IT Services is a leading global information technology, consulting and cloud services company. Our global technology partners – Microsoft, Amazon & Google Workspace with customer success experience & helping their client to transform their business. We do not only help you to grow your business but also help you out completely transform your business in a new way to utilize the power of latest offerings.
+                                Momentum IT Services LLP is a leading global information technology, consulting and cloud services company. Our global technology partners – Microsoft, Amazon & Google Workspace with customer success experience & helping their client to transform their business. We do not only help you to grow your business but also help you out completely transform your business in a new way to utilize the power of latest offerings.
                             </p>
                             <button className="bg-[#fbbf24] hover:bg-orange-400 text-gray-900 font-bold py-4 px-10 rounded-full transition-all shadow-lg hover:shadow-orange-200 transform hover:-translate-y-1 uppercase text-sm tracking-widest">
                                 Get Started
@@ -154,7 +154,7 @@ export default function AboutMiddle1() {
                             </h2>
                             <ul className="space-y-8">
                                 {[
-                                    "Momentum IT Services is a Microsoft & Google Cloud Partner with customer success experience & helping their client to transform their business",
+                                    "Momentum IT Services LLP is a Microsoft & Google Cloud Partner with customer success experience & helping their client to transform their business",
                                     "We do not only help you to grow your business but also help you out completely transform your business in a new way to utilize the power of latest offerings.",
                                     "The company's areas of expertise include Systems and Network Installation, Computer Hardware and Peripherals, Security, Software Support, Server Support, Project Management and Messaging Solution.",
                                     "We deliver a wide range of IT services, all of them designed with our customers' needs in mind to provide the right technical and business assistance.",

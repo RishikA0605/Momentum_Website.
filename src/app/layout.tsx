@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Momentum IT",
-    template: "%s | Momentum IT",
+    default: "Momentum IT Services LLP",
+    template: "%s | Momentum IT Services LLP",
   },
-  description: "Momentum IT Services is a Microsoft & Google Cloud Partner",
+  description: "Momentum IT Services LLP is a Microsoft & Google Cloud Partner",
 };
 
 export default function RootLayout({
