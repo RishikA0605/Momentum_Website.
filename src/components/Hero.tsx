@@ -9,8 +9,8 @@ export default function Hero() {
   const router = useRouter();
 
   const handleExploreClick = () => {
-    // This will cause the home page to re-render/refresh
-    router.refresh();
+    // Redirect to the about page
+    router.push('/about');
   };
 
   return (

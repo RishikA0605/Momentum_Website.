@@ -60,6 +60,13 @@ const Footer = () => {
     }
   };
 
+  const handleQuickLinkClick = (e: React.MouseEvent, href: string) => {
+    if (href === '/' && window.location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
 
   return (
     <footer className="w-full text-slate-900 font-sans bg-[#f0f0f0]">
@@ -144,26 +151,6 @@ const Footer = () => {
             <p className="text-slate-600 text-sm leading-relaxed">
               We deliver a wide range of IT services, all of them designed with our customers' needs in mind to provide the right technical and business assistance.
             </p>
-            <div className="space-y-3">
-              <form onSubmit={handleNewsletterSubmit} className="flex w-full">
-                <input
-                  type="email"
-                  placeholder="E-mail"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white text-gray-800 px-4 py-3 rounded-l-md w-full outline-none"
-                  required
-                />
-                <button type="submit" className="bg-[#2563eb] px-4 py-3 rounded-r-md transition-colors hover:bg-blue-700">
-                  <FaArrowRight className="text-white" />
-                </button>
-              </form>
-              {isSubmitted && (
-                <p className="text-blue-500 text-sm font-medium animate-fade-in">
-                  Thankyou for your message. it has been sent.
-                </p>
-              )}
-            </div>
             <div className="flex gap-4">
               <a href="#" className="bg-white p-3 rounded-md shadow-sm text-slate-600 hover:bg-blue-600 hover:text-white transition-all">
                 <FaTwitter />
@@ -203,7 +190,11 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <Link href={link.href} className="text-slate-600 hover:text-blue-600 transition-colors text-sm font-medium">
+                  <Link
+                    href={link.href}
+                    onClick={(e) => handleQuickLinkClick(e, link.href)}
+                    className="text-slate-600 hover:text-blue-600 transition-colors text-sm font-medium"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -211,35 +202,48 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Recent Blog */}
+          {/* Column 4: Our Offices */}
           <div>
             <h3 className="text-xl font-bold mb-8 relative inline-block">
-              Recent Blog
+              Our Offices
               <span className="absolute -bottom-2 left-0 w-12 h-1 bg-blue-600 rounded-full"></span>
             </h3>
             <div className="space-y-6">
-              {recentBlogs.map((blog) => (
-                <div key={blog.id} className="flex gap-4">
-                  <div className="relative w-20 h-16 flex-shrink-0">
-                    <Image
-                      src={blog.image}
-                      alt={blog.title}
-                      fill
-                      className="object-cover rounded-md"
-                      sizes="80px"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1 text-[10px] text-blue-500 uppercase font-bold">
-                      <FaCalendarAlt />
-                      {blog.date}
-                    </div>
-                    <Link href="#" className="text-sm font-semibold text-slate-800 hover:text-blue-600 transition-colors line-clamp-2">
-                      {blog.title}
-                    </Link>
-                  </div>
+              {/* Goa Office */}
+              <div className="flex gap-4">
+                <div className="mt-1 flex-shrink-0 text-blue-600">
+                  <FaMapMarkerAlt className="w-5 h-5" />
                 </div>
-              ))}
+                <div className="space-y-1">
+                  <div className="text-sm text-blue-600 uppercase font-bold">Goa Head Office</div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Philip+Retreat,+Cunchelim,+St.+Jose+Vaddo+Mapusa+-+403507"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-slate-800 hover:text-blue-600 transition-colors block"
+                  >
+                    F-9, 1st Floor, Philip Retreat, Cunchelim, St. Jose Vaddo Mapusa - 403507
+                  </a>
+                </div>
+              </div>
+
+              {/* Delhi Office */}
+              <div className="flex gap-4">
+                <div className="mt-1 flex-shrink-0 text-blue-600">
+                  <FaMapMarkerAlt className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <div className="text-sm text-blue-600 uppercase font-bold">Delhi Branch Office</div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=101+Pratap+Nagar,+Mayur+Vihar,+Phase+1,+Delhi+110091"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-slate-800 hover:text-blue-600 transition-colors block"
+                  >
+                    101 Pratap Nagar, Mayur Vihar, Phase 1, Delhi 110091
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -251,10 +255,11 @@ const Footer = () => {
           <p className="text-sm font-medium text-white/90">
             © Momentum IT Services LLP {new Date().getFullYear()} | All Rights Reserved
           </p>
-          <div className="flex gap-6 text-sm font-medium text-white/90">
-            <Link href="/services" className="hover:underline">Digital Marketing</Link>
-            <Link href="/services" className="hover:underline">PC Repairs</Link>
-            <Link href="/services" className="hover:underline">Web Development</Link>
+          <div className="text-sm font-medium text-white/90">
+            <span>Conceived & Designed by </span>
+            <span>
+              <a href="https://www.suvrin.com/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Suvrin Technologies</a>
+            </span>
           </div>
         </div>
       </div>

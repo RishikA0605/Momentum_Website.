@@ -36,14 +36,16 @@ export default function Navbar() {
       <div className={styles.logoSection}>
         <div className={styles.logoContent}>
           <div className={styles.logoIcon}>
-            <Image
-              src="/logo.png"
-              alt="Momentum Logo"
-              width={180}
-              height={60}
-              className={styles.momentumLogo}
-              priority
-            />
+            <Link href="/">
+              <Image
+                src="/logo.png"
+                alt="Momentum Logo"
+                width={180}
+                height={60}
+                className={styles.momentumLogo}
+                priority
+              />
+            </Link>
           </div>
         </div>
       </div>
