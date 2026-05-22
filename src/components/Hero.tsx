@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import banner from "../../public/Momentum-Banners3-1.png";
 
 export default function Hero() {
   const router = useRouter();
@@ -17,7 +18,7 @@ export default function Hero() {
       <div className="relative w-full aspect-[21/9] min-h-[400px]">
         {/* Banner Image */}
         <Image
-          src="/Momentum-IT-Banners3-1.png"
+          src={banner}
           alt="Momentum IT Banner"
           fill
           className="object-cover object-center"
